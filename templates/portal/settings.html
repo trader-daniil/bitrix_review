@@ -1,0 +1,48 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Мои настройки{% endblock %}
+
+{% block content %}
+<div class="topbar">
+    <div>
+        <h1>Мои настройки</h1>
+        <div class="meta">
+            {{ identity.display_name }} · {{ identity.portal.domain }} · Bitrix24 ID {{ identity.bitrix_user_id }}
+        </div>
+    </div>
+    <div class="nav">
+        <a class="button secondary" href="{% url 'portal:service_catalog' %}">Сервисы</a>
+        {% if request.user.is_staff %}
+            <a class="button secondary" href="{% url 'portal:admin_settings' %}">Администрирование</a>
+            <a class="button secondary" href="/django-admin/">Django admin</a>
+        {% endif %}
+    </div>
+</div>
+
+{% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<section class="panel">
+    <form method="post">
+        {% csrf_token %}
+        <div class="field">
+            <label>
+                {{ form.test_checkbox }}
+                {{ form.test_checkbox.label }}
+            </label>
+            {{ form.test_checkbox.errors }}
+        </div>
+        <div class="field">
+            <label for="{{ form.display_name.id_for_label }}">{{ form.display_name.label }}</label>
+            {{ form.display_name }}
+            {{ form.display_name.errors }}
+        </div>
+        <button type="submit">Сохранить</button>
+    </form>
+</section>
+{% endblock %}

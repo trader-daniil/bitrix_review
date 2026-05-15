@@ -1,0 +1,45 @@
+services:
+  web:
+    build:
+      context: .
+    environment:
+      DJANGO_SECRET_KEY: local-dev-secret-key
+      DJANGO_DEBUG: "true"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,0.0.0.0,10.1.140.4,10.0.2.2,b24.local
+      DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:8000,http://127.0.0.1:8000,http://10.1.140.4:8000,http://10.0.2.2:8000,http://b24.local:8000
+      DATABASE_URL: postgres://staff_lk:staff_lk@db:5432/staff_lk
+      ALLOW_DEV_LOGIN: "true"
+      BITRIX_REST_SCHEME: http
+      BITRIX_REST_DOMAIN_OVERRIDES: b24.local=host.docker.internal:8080
+      STAFF_LK_API_TOKEN: local-dev-api-token
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/app
+    command:
+      - python
+      - manage.py
+      - runserver
+      - 0.0.0.0:8000
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: staff_lk
+      POSTGRES_USER: staff_lk
+      POSTGRES_PASSWORD: staff_lk
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U staff_lk -d staff_lk"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres_data:

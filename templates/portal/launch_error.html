@@ -1,0 +1,16 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Ошибка запуска{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Приложение не запущено из Битрикс24</h1>
+    <p class="error">{{ error }}</p>
+    {% if allow_dev_login %}
+        <p>Локальный режим разработки включен. Откройте этот URL GET-запросом еще раз.</p>
+    {% else %}
+        <p>Для локальной проверки можно временно включить <code>ALLOW_DEV_LOGIN=true</code>.</p>
+    {% endif %}
+</section>
+{% endblock %}
+

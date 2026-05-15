@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "staff-lk"
+version = "0.1.0"
+description = "Employee personal cabinet for Bitrix24"
+requires-python = ">=3.12"
+dependencies = [
+    "Django>=5.0,<6.0",
+    "gunicorn>=22.0,<24.0",
+    "psycopg[binary]>=3.2,<4.0",
+    "requests>=2.32,<3.0",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["staff_lk_project*", "portal*"]

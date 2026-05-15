@@ -1,0 +1,28 @@
+{% extends "portal/base.html" %}
+
+{% block title %}{{ service.name }}{% endblock %}
+
+{% block content %}
+<div class="topbar">
+    <div>
+        <h1>{{ service.name }}</h1>
+        <div class="meta">
+            {{ identity.display_name }} · {{ identity.portal.domain }} · Bitrix24 ID {{ identity.bitrix_user_id }}
+        </div>
+    </div>
+    <div class="nav">
+        <a class="button secondary" href="{% url 'portal:service_catalog' %}">Все сервисы</a>
+        {% if request.user.is_staff %}
+            <a class="button secondary" href="{% url 'portal:admin_settings' %}">Администрирование</a>
+            <a class="button secondary" href="/django-admin/">Django admin</a>
+        {% endif %}
+    </div>
+</div>
+
+<section class="panel">
+    {% if service.description %}
+        <p>{{ service.description }}</p>
+    {% endif %}
+    <p class="meta">Страница настроек сервиса будет добавлена следующим шагом.</p>
+</section>
+{% endblock %}

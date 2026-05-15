@@ -1,0 +1,7 @@
+# Локальные черновики разработчиков
+docs/developers/*/scratch/
+docs/developers/*/tmp/
+
+# Можно версионировать профили и рабочие заметки
+!docs/developers/*/profile.md
+!docs/developers/*/working-notes.md

@@ -1,0 +1,49 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<div class="topbar">
+    <div>
+        <h1>Личный кабинет</h1>
+        <div class="meta">
+            {{ identity.display_name }} · {{ identity.portal.domain }} · Bitrix24 ID {{ identity.bitrix_user_id }}
+        </div>
+    </div>
+    <div class="nav">
+        <a class="button secondary" href="{% url 'portal:settings' %}">Тестовые настройки</a>
+        {% if request.user.is_staff %}
+            <a class="button secondary" href="{% url 'portal:admin_settings' %}">Администрирование</a>
+            <a class="button secondary" href="/django-admin/">Django admin</a>
+        {% endif %}
+    </div>
+</div>
+
+{% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<section class="service-grid" aria-label="Доступные сервисы">
+    {% for service in services %}
+        <article class="service-card">
+            <div>
+                <h2>{{ service.name }}</h2>
+                {% if service.description %}
+                    <p class="service-description">{{ service.description }}</p>
+                {% endif %}
+            </div>
+            <div class="service-actions">
+                <a class="button" href="{% url 'portal:service_detail' service.code %}">Настроить</a>
+            </div>
+        </article>
+    {% empty %}
+        <section class="panel">
+            <p>Сервисы пока не настроены.</p>
+        </section>
+    {% endfor %}
+</section>
+{% endblock %}

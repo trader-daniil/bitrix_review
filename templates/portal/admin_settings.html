@@ -1,0 +1,48 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Администрирование{% endblock %}
+
+{% block content %}
+<div class="topbar">
+    <div>
+        <h1>Администрирование</h1>
+        <div class="meta">Настройки сотрудников, сохраненные backend приложения.</div>
+    </div>
+    <div class="nav">
+        <a class="button secondary" href="{% url 'portal:service_catalog' %}">Сервисы</a>
+        <a class="button secondary" href="{% url 'portal:settings' %}">Тестовые настройки</a>
+        <a class="button secondary" href="/django-admin/">Django admin</a>
+    </div>
+</div>
+
+<section class="panel">
+    <table>
+        <thead>
+        <tr>
+            <th>Портал</th>
+            <th>Пользователь</th>
+            <th>Bitrix24 ID</th>
+            <th>Галочка</th>
+            <th>Имя</th>
+            <th>Обновлено</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for item in settings_list %}
+            <tr>
+                <td>{{ item.identity.portal.domain }}</td>
+                <td>{{ item.identity.display_name }}</td>
+                <td>{{ item.identity.bitrix_user_id }}</td>
+                <td>{{ item.test_checkbox|yesno:"да,нет" }}</td>
+                <td>{{ item.display_name|default:"-" }}</td>
+                <td>{{ item.updated_at|date:"d.m.Y H:i" }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6">Настроек пока нет.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
